@@ -1,0 +1,38 @@
+import java.util.Scanner;
+
+public class PhoneNumberValidator {
+
+    public static boolean isValidPhoneNumber(String phoneNumber) {
+
+        if (phoneNumber.length() != 10) {
+            return false;
+        }
+
+        for (char ch : phoneNumber.toCharArray()) {
+            if (!Character.isDigit(ch)) {
+                return false;
+            }
+        }
+
+        return phoneNumber.charAt(0) != '0';
+    }
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("===== Phone Number Validator =====");
+        System.out.print("Enter a 10-digit phone number: ");
+
+        String phoneNumber = scanner.nextLine();
+
+        if (isValidPhoneNumber(phoneNumber)) {
+            System.out.println("Valid phone number.");
+        } else {
+            System.out.println("Invalid phone number.");
+            System.out.println("Please enter exactly 10 digits and do not start with 0.");
+        }
+
+        scanner.close();
+    }
+}
